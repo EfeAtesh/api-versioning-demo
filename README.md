@@ -1,10 +1,10 @@
-# Geriye uyumlu API yanıtı
+# Backward-Compatible API Responses
 
-Eski istemci status alanında metin bekler. V1 bu alanı korur ve ayrıntıyı statusDetail olarak ekler. V2 aynı bilgiyi nesne biçiminde sunar. Test eski istemciyi ve iki API sözleşmesini HTTP üzerinden doğrular.
+The old client expects the `status` field to be a string. V1 preserves that field and adds details in `statusDetail`. V2 returns the same information as an object. The test verifies the old client and both API contracts over HTTP.
 
-## Çalıştırma
+## Run
 
-Node.js 24 veya üstü yeterli. Harici paket kurulumu gerekmez.
+Node.js 24 or later is sufficient. No external packages are required.
 
 ```bash
 npm test
@@ -13,4 +13,4 @@ curl http://localhost:3000/v1/orders/42
 curl http://localhost:3000/v2/orders/42
 ```
 
-Otomatik doğrulama için `npm test` çalıştır.
+Run `npm test` for automated verification.
